@@ -32,6 +32,52 @@ import reviews from "../data/reviews.json";
 
 </section>
 
+
+<section class="reviews-section">
+
+    <div class="container">
+
+        <h2>
+            What Our Clients Are Saying
+        </h2>
+
+        <div class="review-slider">
+
+            <div class="review-track">
+
+                {
+                    [...reviews, ...reviews].map((review) => (
+
+                        <div class="review-card">
+
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+
+                            <p>
+                                {review.text}
+                            </p>
+
+                            <strong>
+                                {review.name}
+                            </strong>
+
+                        </div>
+
+                    ))
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
 <section class="info-section">
 
     <div class="container">
@@ -95,48 +141,6 @@ import reviews from "../data/reviews.json";
         <a class="btn" href="/about">
             LEARN MORE
         </a>
-
-    </div>
-
-</section>
-
-<section class="reviews-section">
-
-    <div class="container">
-
-        <h2>
-            What Our Clients Are Saying
-        </h2>
-
-        <div class="review-slider">
-
-            <div class="review-track">
-
-                {
-                    [...reviews, ...reviews].map((review) => (
-
-                        <div class="review-card">
-
-                            <div class="stars">
-                                ★★★★★
-                            </div>
-
-                            <p>
-                                {review.text}
-                            </p>
-
-                            <strong>
-                                {review.name}
-                            </strong>
-
-                        </div>
-
-                    ))
-                }
-
-            </div>
-
-        </div>
 
     </div>
 
