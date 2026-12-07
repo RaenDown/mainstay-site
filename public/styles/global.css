@@ -110,6 +110,22 @@ nav a{
     padding:70px 0;
 }
 
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.logo-image {
+    height:48px;
+    width:auto;
+}
+
+
+
 .team-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));

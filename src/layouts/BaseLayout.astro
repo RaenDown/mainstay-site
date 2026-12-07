@@ -16,12 +16,33 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
 <header>
     <div class="container nav">
         <div class="logo">
-            Mainstay Computing
+
+            <img
+                src="/images/logo.png"
+                alt="Mainstay Computing Ltd."
+                class="logo-image"
+            />
+		    
+		    
+            <span>
+                Mainstay Computing Ltd.
+            </span>
         </div>
 
         <nav>
             <a href="/">Home</a>
             <a href="/about">About</a>
+
+            <a
+                href="https://YOUR-CONVERGEPAY-URL"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Payments
+            </a>
+
+
+
             <a href="/support">Remote Support</a>
         </nav>
     </div>
