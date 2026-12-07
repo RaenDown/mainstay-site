@@ -33,47 +33,47 @@ import reviews from "../data/reviews.json";
 </section>
 
 
-<section class="reviews-section">
+<div class="review-carousel">
 
-    <div class="container">
+    <button class="review-arrow" id="review-prev">
+        ←
+    </button>
 
-        <h2>
-            What Our Clients Are Saying
-        </h2>
+    <div class="review-window">
 
-        <div class="review-slider">
+        <div id="review-track" class="review-track">
 
-            <div class="review-track">
+            {
+                reviews.map((review) => (
 
-                {
-                    [...reviews, ...reviews].map((review) => (
+                    <div class="review-card">
 
-                        <div class="review-card">
-
-                            <div class="stars">
-                                ★★★★★
-                            </div>
-
-                            <p>
-                                {review.text}
-                            </p>
-
-                            <strong>
-                                {review.name}
-                            </strong>
-
+                        <div class="stars">
+                            ★★★★★
                         </div>
 
-                    ))
-                }
+                        <p>
+                            {review.text}
+                        </p>
 
-            </div>
+                        <strong>
+                            {review.name}
+                        </strong>
+
+                    </div>
+
+                ))
+            }
 
         </div>
 
     </div>
 
-</section>
+    <button class="review-arrow" id="review-next">
+        →
+    </button>
+
+</div>
 
 
 
@@ -171,6 +171,55 @@ import reviews from "../data/reviews.json";
 </section>
 
 
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.getElementById("review-track");
+
+    const cards = track.children;
+
+    const total = cards.length;
+
+    let current = 0;
+
+    function showReview(index) {
+
+        track.style.transform = `translateX(-${index * 100}%)`;
+
+    }
+
+    document.getElementById("review-next")
+        .addEventListener("click", () => {
+
+            current = (current + 1) % total;
+
+            showReview(current);
+
+        });
+
+    document.getElementById("review-prev")
+        .addEventListener("click", () => {
+
+            current = (current - 1 + total) % total;
+
+            showReview(current);
+
+        });
+
+    setInterval(() => {
+
+        current = (current + 1) % total;
+
+        showReview(current);
+
+    }, 7000);
+
+});
+</script>
 
 
 
