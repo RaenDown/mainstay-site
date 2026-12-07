@@ -1,0 +1,53 @@
+---
+const { title = "Mainstay Computing Ltd." } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/global.css">
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="logo">
+            Mainstay Computing
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/support">Remote Support</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <slot />
+</main>
+
+<footer>
+    <div class="container">
+        <h3>Mainstay Computing Ltd.</h3>
+
+        <p>
+            5694 Mermaid Street, Sechelt BC
+        </p>
+
+        <p>
+            604-885-2410
+        </p>
+
+        <p>
+            support@mainstaycomputing.com
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
