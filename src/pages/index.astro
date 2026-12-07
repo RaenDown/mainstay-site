@@ -119,4 +119,47 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 </section>
 
+<section class="reviews-section">
+
+  <div class="container">
+
+    <h2>What Our Clients Are Saying</h2>
+
+    <div class="reviews-grid">
+
+      {
+        reviews.map((review) => (
+
+          <div class="review-card">
+
+            <div class="stars">
+              ★★★★★
+            </div>
+
+            <p>{review.text}</p>
+
+            <strong>{review.name}</strong>
+
+          </div>
+
+        ))
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
 </BaseLayout>
+
+
+
+<script>
+
+import reviews from "../data/reviews.json";
+
+</script>
