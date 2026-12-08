@@ -905,29 +905,31 @@ nav a:not(.remote-support-nav-btn):hover{
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
 }
 
 .service-card {
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(43, 108, 176, 0.12);
+  border: 1px solid rgba(43, 108, 176, 0.20);
   border-radius: 18px;
   padding: 2rem;
-  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
-  background: rgba(0,137,255,0.15);
-  border-color: rgba(0,137,255,0.4);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  transform: translateY(-4px);
+  background: rgba(43, 108, 176, 0.22);
+  border-color: rgba(43, 108, 176, 0.4);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
 }
 
 .service-card h2 {
+  color: #1e3a5f;
+  font-size: 1.5rem;
   margin-bottom: 1rem;
-  color: #fff;
 }
 
 .service-card p {
@@ -935,12 +937,24 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 .service-card ul {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(43,108,176,0.15);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   list-style: none;
-  padding: 0;
+  padding-left: 0;
 }
 
 .service-card li {
-  padding: 0.35rem 0;
+  background: rgba(43,108,176,0.15);
+  color: #28527a;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+  border: 1px solid rgba(43,108,176,0.15);
 }
 
 .service-card li::before {
