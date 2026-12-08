@@ -237,45 +237,7 @@ nav a:not(.remote-support-nav-btn):hover{
 
 .info-section,
 .about-preview,
-.cta-section{
-
-    background:
-        linear-gradient(
-            rgba(13,45,82,.90),
-            rgba(13,45,82,.90)
-        );
-
-    text-align:center;
-
-    color:white;
-
-    padding:90px 0;
-}
-
-.cta-section h2{
-
-    color:white;
-
-    font-size:2.5rem;
-
-    margin-bottom:15px;
-}
-
-.cta-section p{
-
-    font-size:1.2rem;
-
-    margin-bottom:30px;
-}
-
-.large-support-btn{
-
-    padding:18px 40px;
-
-    font-size:1.1rem;
-}
-
-
+.cta-section,
 .page-content{
     padding:80px 0;
 }
@@ -317,11 +279,6 @@ nav a:not(.remote-support-nav-btn):hover{
 .feature-card:hover h3{
 
     color:white;
-}
-
-.about-btn{
-
-    margin-top:15px;
 }
 
 
