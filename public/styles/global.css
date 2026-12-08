@@ -912,7 +912,7 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 .service-card {
-  background: rgba(43, 108, 176, 0.12);
+  background: background: rgba(65, 130, 200, 0.16);
   border: 1px solid rgba(43, 108, 176, 0.20);
   border-radius: 18px;
   padding: 2rem;
@@ -955,7 +955,8 @@ nav a:not(.remote-support-nav-btn):hover{
   color: #28527a;
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   border: 1px solid rgba(43,108,176,0.15);
 }
 
