@@ -507,9 +507,26 @@ nav a:hover{
 
     transform:translateY(-6px);
 
+    background:#20a4e6;
+
+    color:white;
+
     box-shadow:
-        0 10px 25px rgba(0,0,0,.15);
+        0 10px 25px rgba(0,0,0,.20);
 }
+
+.platform-card:hover h3{
+
+    color:white;
+}
+
+.platform-card:hover .platform-icon{
+
+    color:white;
+}
+
+
+
 
 .platform-icon{
 
