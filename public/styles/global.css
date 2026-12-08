@@ -479,7 +479,7 @@ nav a:not(.remote-support-nav-btn):hover{
 
     padding:35px;
 
-    margin-bottom:30px;
+    margin-bottom:8rem;
 
     box-shadow:
         0 3px 12px rgba(0,0,0,.08);
@@ -964,6 +964,35 @@ nav a:not(.remote-support-nav-btn):hover{
   margin-right: 0.6rem;
 }
 
+
+
+.services-intro {
+    background: linear-gradient(
+        135deg,
+        rgba(34, 92, 170, 0.12),
+        rgba(34, 92, 170, 0.06)
+    );
+
+    border: 1px solid rgba(34, 92, 170, 0.18);
+    border-radius: 22px;
+
+    padding: 2.5rem;
+    margin: 3rem 0 3rem 0;
+
+    text-align: center;
+}
+
+.services-intro h2 {
+    color: #1f3f68;
+    margin-bottom: 1rem;
+}
+
+.services-intro p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
 
 
 
