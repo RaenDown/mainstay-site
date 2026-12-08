@@ -629,15 +629,19 @@ nav a:not(.remote-support-nav-btn):hover{
     box-shadow:
         0 4px 12px rgba(0,0,0,.15);
 
-    transition:.25s;
-
-    font-weight:700;
+    transition:
+        background-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;		
+		
+	font-weight:700;	
+	
 }
 
 
 .remote-support-nav-btn:hover{
 
-    background:#39b6f2;
+    background:#0b7dc2;
 
     transform:translateY(-3px);
 
