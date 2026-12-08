@@ -746,7 +746,85 @@ nav a:not(.remote-support-nav-btn):hover{
 
     text-decoration:underline;
 }
+
+@media (max-width: 768px){
+
+    .hero{
+
+        min-height:600px;
+    }
+
+    .hero-overlay{
+
+        margin:20px;
+
+        padding:25px;
+    }
+
+    .hero-overlay h1{
+
+        font-size:2rem;
+    }
+
+    .hero-overlay p{
+
+        font-size:1rem;
+    }
+
 }
+
+@media (max-width: 768px){
+
+    .hero-buttons{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+        max-width:300px;
+    }
+
+}
+
+
+
+@media (max-width: 768px){
+
+    .nav{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    nav{
+
+        display:flex;
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:8px;
+    }
+
+    nav a{
+
+        margin-left:0;
+    }
+
+}
+
+
+
+
 
 footer{
     background:#0d2d52;
