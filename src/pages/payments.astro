@@ -32,25 +32,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             Click below to securely submit a payment through our hosted payment portal.
         </p>
 
-        <div class="payment-button-container">
-
-            <button
-                style="
-                    color:#ffffff;
-                    font-size:18px;
-                    background-color:#4177b4;
-                    padding:12px 24px;
-                    border-radius:6px;
-                    border:1px solid #4A90E2;
-                    cursor:pointer;
-                "
-                disabled
-            >
-                CLICK TO MAKE PAYMENT
-            </button>
-
-            <script src="https://www.convergepay.com/hosted-payments/buy_button_script/5762542f305235655378695a6f416e674b764a4259774141415a75666e685070"></script>
-
+        <div class="converge-payment-wrap">
+          <button type="button" class="btn btn-secondary converge-pay-btn" disabled>
+            Click to Make Payment
+          </button>
+          <script
+            is:inline
+            src="https://www.convergepay.com/hosted-payments/buy_button_script/5762542f305235655378695a6f416e674b764a4259774141415a75666e685070"
+          ></script>
         </div>
 
     </div>
