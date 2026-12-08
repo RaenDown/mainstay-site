@@ -22,9 +22,9 @@
   },  
  
   {
-    "name": "Kenneth Huffman",
+    "name": "Carolyn Clarke",
     "rating": 5,
-    "text": "Colleen supertech superfast"
+    "text": "Thank you, Matthew!  You're a tech wizard and your prompt, savvy help was mighty appreciated!  My frazzled nerves were calmed as you sorted out shifting my emails from one website platform to another. Warmly, Carolyn Clarke Programs"
   },
   
   {
@@ -61,7 +61,31 @@
     "name": "Ellen Adelberg",
     "rating": 5,
     "text": "Shout out to Kyle at Mainstay Computing. Couldn’t get my iPad to charge. Tried air blowing the charger connection. No luck. Brought it into Mainstay and Kyle patiently tried various things, landing on a hard reboot and finding an update I had not been notified of. Did all that and Presto it charged! When I asked what I owed, he said not to worry. So at least I can pay them back with a review for stellar service!"
-  }  
+  },
 
+  {
+    "name": "Martin Hughes",
+    "rating": 5,
+    "text": "Excellent service, Matthew was patient and thorough and at no time made me feel like the Luddite I am"
+  },    
+
+  {
+    "name": "Tapestry Gardens",
+    "rating": 5,
+    "text": "Mainstay has helped us with our computers for several years.  They are quick to respond and always get us back to work quickly.  Thank You"
+  },    
+
+  {
+    "name": "Bruce Pond",
+    "rating": 5,
+    "text": "I had an intermittent failure-to-boot problem with my laptop.  Took it in to Mainstay (with no appointment!).  Matthew took down the symptoms and kept the computer, and Kyle I believe got it working.  However, I got it home and it didn't boot at all - black screen!  Took it back and Kyle worked on it reseating chips etc. (no additional charge) and now I'm up and reliably running again.  Thanks so much."
+  },    
+
+  {
+    "name": "Marianne Bush",
+    "rating": 5,
+    "text": "As always, excellent service.   Thank you very much for fixing my computer issue."
+  }   
+  
   
 ]

@@ -34,7 +34,32 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
         <nav>
             <a href="/">Home</a>
             <a href="/about">About</a>
-			<a href="/services">Services</a>
+			
+            <div class="dropdown">
+            
+                <a href="/services">
+                    Services
+                </a>
+            
+                <div class="dropdown-content">
+            
+                    <a href="/services/managed-services">
+                        Managed Services
+                    </a>
+            
+                    <a href="/services/computer-repairs">
+                        Computer Repair
+                    </a>
+            
+                    <a href="/services/it-consulting">
+                        IT Consulting
+                    </a>
+            
+                </div>
+            
+            </div>			
+			
+			
 
             <a
                 href="https://YOUR-CONVERGEPAY-URL"
