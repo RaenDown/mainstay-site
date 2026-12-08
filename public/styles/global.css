@@ -249,12 +249,27 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 .feature-card{
+
     background:white;
+
     border-top:5px solid #20a4e6;
+
     border-radius:12px;
+
     padding:35px;
-    text-align:center
-	
+
+    text-align:center;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.08);
+
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+}
+
 .feature-card:hover{
 
     transform:translateY(-6px);
@@ -265,7 +280,7 @@ nav a:not(.remote-support-nav-btn):hover{
 
     box-shadow:
         0 12px 28px rgba(0,0,0,.15);
-}	
+}
 	
 .feature-card h3{
 
@@ -1029,7 +1044,7 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 .service-card {
-  background: background: rgba(65, 130, 200, 0.16);
+  background: rgba(65, 130, 200, 0.16);
   border: 1px solid rgba(43, 108, 176, 0.20);
   border-radius: 18px;
   padding: 2rem;
