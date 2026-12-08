@@ -1172,3 +1172,21 @@ footer {
     min-height: 180px;
   }
 }
+
+
+.converge-payment-wrap {
+  display: inline-block;
+}
+
+.converge-pay-btn {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.converge-pay-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
