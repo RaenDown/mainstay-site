@@ -441,7 +441,36 @@ nav a:hover{
     margin-top:15px;
 }
 
+.service-section{
 
+    background:white;
+
+    border-radius:12px;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.08);
+}
+
+.service-section h2{
+
+    color:#0d2d52;
+
+    margin-top:0;
+}
+
+.service-section ul{
+
+    padding-left:25px;
+}
+
+.service-section li{
+
+    margin-bottom:8px;
+}
 
 
 footer{
