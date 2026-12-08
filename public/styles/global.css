@@ -916,6 +916,7 @@ nav a:not(.remote-support-nav-btn):hover{
   border: 1px solid rgba(43, 108, 176, 0.20);
   border-radius: 18px;
   padding: 2rem;
+  margin-bottom: 1.75rem;
   backdrop-filter: blur(8px);
   transition: all 0.25s ease;
 }
