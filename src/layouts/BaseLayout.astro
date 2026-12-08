@@ -9,59 +9,50 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <link rel="stylesheet" href="/styles/global.css">
-	<link rel="icon" type="image/png" href="/favicon.png?v=1">
-
+    <link rel="icon" type="image/png" href="/favicon.png?v=1">
 </head>
 
 <body>
 
 <header>
     <div class="container nav">
-        <div class="logo">
-
+        <a href="/" class="logo">
             <img
                 src="/images/logo.png"
-                alt="Mainstay Computing Ltd."
+                alt="Mainstay Computing Ltd. logo"
                 class="logo-image"
             />
-		    
-		    
             <span>
                 Mainstay Computing Ltd.
             </span>
-        </div>
+        </a>
 
         <nav>
             <a href="/">Home</a>
 
-
             <div class="dropdown">
-            
                 <a href="/about">
                     About
                 </a>
-            
+
                 <div class="dropdown-content">
-            
                     <a href="/about">
                         Meet The Team
                     </a>
-            
+
                     <a href="/about/warranty-policy">
-                        Warranty & Policy
+                        Warranty &amp; Policy
                     </a>
-            
                 </div>
-            
             </div>
 
-			<a href="/services">Services</a>
-		
-			<a href="/payments">Payments</a>
+            <a href="/services">Services</a>
+
+            <a href="/payments">Payments</a>
 
             <a href="/contact-us">Contact</a>
 
-            <a href="/remote-support" class="remote-support-nav-btn"> Remote Support</a>
+            <a href="/remote-support" class="remote-support-nav-btn">Remote Support</a>
         </nav>
     </div>
 </header>
@@ -102,7 +93,7 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
       >
         <img
           src="/images/map-location.png"
-          alt="Map showing Mainstay Computing location at 5710 Teredo Street, Sechelt"
+          alt="Map showing Mainstay Computing location at 5694 Mermaid Street, Sechelt"
         />
       </a>
     </div>
