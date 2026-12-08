@@ -552,7 +552,18 @@ nav a:hover{
     border-radius:8px;
 
     font-weight:bold;
+	
+	transition:.25s;
 }
+
+.platform-card:hover .download-btn{
+
+    background:white;
+
+    color:#20a4e6;
+}
+
+
 
 .download-grid-mobile{
 
