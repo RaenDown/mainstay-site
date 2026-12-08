@@ -249,9 +249,61 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 .feature-card{
-    padding:25px;
-    border:1px solid #ddd;
+    background:white;
+    border-top:5px solid #20a4e6;
+    border-radius:12px;
+    padding:35px;
+    text-align:center
+	
+.feature-card:hover{
+
+    transform:translateY(-6px);
+
+    background:#20a4e6;
+
+    color:white;
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.15);
+}	
+	
+.feature-card h3{
+
+    color:#0d2d52;
+
+    margin-bottom:15px;
+
+    transition:color .25s ease;
+}	
+
+.feature-card:hover h3{
+
+    color:white;
 }
+
+.about-btn{
+
+    margin-top:15px;
+}
+
+
+.about-preview .container{
+
+    background:white;
+
+    border-radius:16px;
+
+    padding:50px;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.08);
+
+    text-align:center;
+
+    max-width:900px;
+}
+
+
 
 .page-header{
     background:
