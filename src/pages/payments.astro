@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Payments | Mainstay Computing Ltd.">
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>
+            Online Payments
+        </h1>
+
+        <p>
+            Secure online invoice payments through Converge
+        </p>
+
+    </div>
+
+</section>
+
+<section class="container page-content">
+
+    <div class="payment-panel">
+
+        <h2>
+            Pay Your Invoice Online
+        </h2>
+
+        <p>
+            Click below to securely submit a payment through our hosted payment portal.
+        </p>
+
+        <div class="payment-button-container">
+
+            <button
+                style="
+                    color:#ffffff;
+                    font-size:18px;
+                    background-color:#4177b4;
+                    padding:12px 24px;
+                    border-radius:6px;
+                    border:1px solid #4A90E2;
+                    cursor:pointer;
+                "
+                disabled
+            >
+                CLICK TO MAKE PAYMENT
+            </button>
+
+            <script src="https://www.convergepay.com/hosted-payments/buy_button_script/5762542f305235655378695a6f416e674b764a4259774141415a75666e685070"></script>
+
+        </div>
+
+    </div>
+
+</section>
+
+</BaseLayout>
