@@ -184,7 +184,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const total = cards.length;
 
-    let current = 0;
+    let reviewOrder = [...Array(total).keys()];
+    let currentPosition = 0;
+    
+    function shuffleOrder() {
+      for (let i = reviewOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [reviewOrder[i], reviewOrder[j]] =
+          [reviewOrder[j], reviewOrder[i]];
+      }
+    
+      currentPosition = 0;
+    }
+    
+    shuffleOrder();
+    
+    showReview(reviewOrder[0]);
 
     function showReview(index) {
 
@@ -195,26 +210,38 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("review-next")
         .addEventListener("click", () => {
 
-            current = (current + 1) % total;
-
-            showReview(current);
+            currentPosition++;
+            
+            if (currentPosition >= reviewOrder.length) {
+              shuffleOrder();
+            }
+            
+            showReview(reviewOrder[currentPosition]);
 
         });
 
     document.getElementById("review-prev")
         .addEventListener("click", () => {
 
-            current = (current - 1 + total) % total;
-
-            showReview(current);
+            currentPosition--;
+            
+            if (currentPosition < 0) {
+              currentPosition = reviewOrder.length - 1;
+            }
+            
+            showReview(reviewOrder[currentPosition]);
 
         });
 
     setInterval(() => {
 
-        current = (current + 1) % total;
-
-        showReview(current);
+        currentPosition++;
+        
+        if (currentPosition >= reviewOrder.length) {
+          shuffleOrder();
+        }
+        
+        showReview(reviewOrder[currentPosition]);
 
     }, 7000);
 
