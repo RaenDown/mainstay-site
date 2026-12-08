@@ -704,7 +704,49 @@ nav a:not(.remote-support-nav-btn):hover{
     box-shadow:
         0 12px 28px rgba(0,0,0,.18);
 }
+.policy-content{
 
+    max-width:900px;
+
+    margin:auto;
+}
+
+.policy-content h2{
+
+    color:#0d2d52;
+
+    margin-top:40px;
+}
+
+.policy-content p{
+
+    line-height:1.8;
+}
+
+.policy-links{
+
+    margin-top:30px;
+}
+
+.policy-links li{
+
+    margin-bottom:12px;
+}
+
+.policy-links a{
+
+    color:#20a4e6;
+
+    text-decoration:none;
+
+    font-weight:600;
+}
+
+.policy-links a:hover{
+
+    text-decoration:underline;
+}
+}
 
 footer{
     background:#0d2d52;
