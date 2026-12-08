@@ -76,7 +76,7 @@ nav a{
     transition:.2s;
 }
 
-nav a:hover{
+nav a:not(.support-nav-btn):hover{
 
     background:rgba(255,255,255,.12);
 }
@@ -614,6 +614,38 @@ nav a:hover{
 
     margin-bottom:20px;
 }
+
+
+.support-nav-btn{
+
+    background:#20a4e6;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    margin-left:25px;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.15);
+
+    transition:.25s;
+
+    font-weight:700;
+}
+
+
+.support-nav-btn:hover{
+
+    background:#39b6f2;
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 10px 20px rgba(0,0,0,.20);
+}
+
+
 
 footer{
     background:#0d2d52;
