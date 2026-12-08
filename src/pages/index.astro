@@ -175,39 +175,74 @@ import reviews from "../data/reviews.json";
 
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const track = document.getElementById("review-track");
-  const cards = track.children;
-  const total = cards.length;
+  document.addEventListener("DOMContentLoaded", () => {
+    const track = document.getElementById("review-track");
+    const prevBtn = document.getElementById("review-prev");
+    const nextBtn = document.getElementById("review-next");
 
-  // Start at a random review each page load
-  let current = Math.floor(Math.random() * total);
+    if (!track || !prevBtn || !nextBtn) return;
 
-  function showReview(index) {
-    track.style.transform = `translateX(-${index * 100}%)`;
-  }
+    const cards = Array.from(track.children);
+    const total = cards.length;
+    if (total <= 1) return;
 
-  showReview(current);
+    // Shuffle card elements once per page load so landing/refresh has a new order
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
 
-  document
-    .getElementById("review-next")
-    .addEventListener("click", () => {
-      current = (current + 1) % total;
-      showReview(current);
+    // Temporarily disable CSS transitions while reordering and resetting position
+    const prevTransition = track.style.transition;
+    track.style.transition = "none";
+    track.style.transform = "translateX(0%)";
+    track.append(...cards);
+
+    // Force reflow so the browser applies index 0 cleanly before re-enabling transitions
+    void track.offsetWidth;
+    track.style.transition = prevTransition;
+
+    let current = 0;
+    const AUTO_MS = 7000;
+    let timerId = null;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+    }
+
+    function resetTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        goTo(current + 1);
+      }, AUTO_MS);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      goTo(current + 1);
+      resetTimer();
     });
 
-  document
-    .getElementById("review-prev")
-    .addEventListener("click", () => {
-      current = (current - 1 + total) % total;
-      showReview(current);
+    prevBtn.addEventListener("click", () => {
+      goTo(current - 1);
+      resetTimer();
     });
 
-  setInterval(() => {
-    current = (current + 1) % total;
-    showReview(current);
-  }, 7000);
-});
+    // Pause auto-advance while hovering or focusing inside the carousel
+    const carousel = track.closest(".review-carousel");
+    if (carousel) {
+      carousel.addEventListener("mouseenter", () => {
+        if (timerId) clearInterval(timerId);
+      });
+      carousel.addEventListener("mouseleave", resetTimer);
+      carousel.addEventListener("focusin", () => {
+        if (timerId) clearInterval(timerId);
+      });
+      carousel.addEventListener("focusout", resetTimer);
+    }
+
+    resetTimer();
+  });
 </script>
 
 
