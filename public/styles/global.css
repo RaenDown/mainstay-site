@@ -76,7 +76,7 @@ nav a{
     transition:.2s;
 }
 
-nav a:not(.support-nav-btn):hover{
+nav a:not(.remote-support-nav-btn):hover{
 
     background:rgba(255,255,255,.12);
 }
@@ -616,7 +616,7 @@ nav a:not(.support-nav-btn):hover{
 }
 
 
-.support-nav-btn{
+.remote-support-nav-btn{
 
     background:#20a4e6;
 
@@ -635,7 +635,7 @@ nav a:not(.support-nav-btn):hover{
 }
 
 
-.support-nav-btn:hover{
+.remote-support-nav-btn:hover{
 
     background:#39b6f2;
 
