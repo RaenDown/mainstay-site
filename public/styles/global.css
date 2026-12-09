@@ -1165,14 +1165,7 @@ nav a:not(.remote-support-nav-btn):hover{
 
 
 .services-intro {
-    background: linear-gradient(
-        135deg,
-        rgba(34, 92, 170, 0.12),
-        rgba(34, 92, 170, 0.06)
-    );
 
-    border: 1px solid rgba(34, 92, 170, 0.18);
-    border-radius: 22px;
 
     padding: 2.5rem;
     margin: 3rem 0 3rem 0;
