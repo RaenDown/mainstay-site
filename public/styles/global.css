@@ -1994,11 +1994,6 @@ footer {
 
   padding: 2rem 2.5rem;
 
-  background: rgba(65,130,200,0.10);
-
-  border: 1px solid rgba(65,130,200,0.18);
-
-  border-radius: 22px;
 }
 
 .payment-intro p:first-child {
