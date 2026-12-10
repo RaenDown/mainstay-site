@@ -1145,7 +1145,7 @@ nav a:not(.remote-support-nav-btn):hover{
 .service-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-  gap: 1.75rem;
+  gap: 2.75rem;
   margin-top: 2rem;
   gap: 2.25rem;
 }
