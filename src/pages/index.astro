@@ -37,47 +37,73 @@ import reviews from "../data/reviews.json";
 </section>
 
 
-<div class="review-carousel">
+<section class="reviews-section">
 
-    <button class="review-arrow" id="review-prev">
-        ←
-    </button>
+  <div class="container">
 
-    <div class="review-window">
+    <div class="reviews-header">
 
-        <div id="review-track" class="review-track">
+      <div class="reviews-stars">
+        ★★★★★
+      </div>
 
-            {
-                reviews.map((review) => (
+      <h2>What Our Clients Are Saying</h2>
 
-                    <div class="review-card">
-
-                        <div class="stars">
-                            ★★★★★
-                        </div>
-
-                        <p>
-                            {review.text}
-                        </p>
-
-                        <strong>
-                            {review.name}
-                        </strong>
-
-                    </div>
-
-                ))
-            }
-
-        </div>
+      <p>
+        Trusted by Sunshine Coast homes and businesses for more than 20 years.
+      </p>
 
     </div>
 
-    <button class="review-arrow" id="review-next">
-        →
-    </button>
+    <div class="review-carousel">
 
-</div>
+      <button class="review-arrow" id="review-prev">
+        ←
+      </button>
+
+      <div class="review-window">
+
+        <div id="review-track" class="review-track">
+
+          {reviews.map((review) => (
+
+            <div class="review-card">
+
+              <div class="stars">
+                ★★★★★
+              </div>
+
+              <p class="review-text">
+                {review.text}
+              </p>
+
+              <strong class="review-author">
+                {review.name}
+              </strong>
+
+              <img
+                src="/images/google-logo.svg"
+                alt="Google Review"
+                class="review-google"
+              />
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </div>
+
+      <button class="review-arrow" id="review-next">
+        →
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
 
 
 
@@ -302,7 +328,12 @@ import reviews from "../data/reviews.json";
 
     function goTo(index) {
       current = (index + total) % total;
-      track.style.transform = `translateX(-${current * 100}%)`;
+    
+      const cardWidth =
+        cards[0].offsetWidth + 24;
+    
+      track.style.transform =
+        `translateX(-${current * cardWidth}px)`;
     }
 
     function resetTimer() {
