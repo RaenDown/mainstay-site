@@ -387,6 +387,27 @@ nav a:not(.remote-support-nav-btn):hover{
     transition:color .25s ease;
 }	
 
+
+.feature-icon{
+
+    height:72px;
+
+    width:72px;
+
+    margin-bottom:18px;
+
+    transition:
+        transform .25s ease,
+        filter .25s ease;
+}
+
+
+.feature-card:hover .feature-icon{
+
+    transform:scale(1.08);
+}
+
+
 .feature-card:hover h3{
 
     color:white;
