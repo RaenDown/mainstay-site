@@ -1173,17 +1173,6 @@ nav a:not(.remote-support-nav-btn):hover{
         box-shadow .25s ease;
 }
 
-.service-card:hover{
-
-    transform:translateY(-6px);
-
-    background:#20a4e6;
-
-    color:white;
-
-    box-shadow:
-        0 12px 28px rgba(0,0,0,.15);
-}
 	
 .service-card h3{
 
