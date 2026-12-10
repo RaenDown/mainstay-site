@@ -1999,6 +1999,8 @@ footer {
 /* MAIN PAYMENT PANEL */
 
 .payment-card {
+  border-top: 3px solid #4f92ff;	
+  
   background: #2f3136;
 
   color: #fff;
@@ -2163,6 +2165,8 @@ footer {
 /* MANAGED SERVICES */
 
 .managed-services-note {
+  border-top: 3px solid #4f92ff;	
+	
   background: #36393f;
 
   color: #fff;
