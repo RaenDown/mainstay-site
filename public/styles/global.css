@@ -500,7 +500,7 @@ nav a:not(.remote-support-nav-btn):hover{
   margin-bottom: 1.5rem;
 }
 
-.about-intro-card,
+
 .policy-link-card {
   background: rgba(65, 130, 200, 0.12);
   border: 1px solid rgba(43, 108, 176, 0.22);
@@ -508,14 +508,14 @@ nav a:not(.remote-support-nav-btn):hover{
   padding: 2rem;
 }
 
-.about-intro-card h2,
+
 .policy-link-card h2 {
   color: #1e3a5f;
   margin-top: 0;
   margin-bottom: 1rem;
 }
 
-.about-intro-card p,
+
 .policy-link-card p {
   line-height: 1.65;
   margin: 0 0 1rem;
