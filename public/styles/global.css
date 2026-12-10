@@ -453,26 +453,19 @@ nav a:not(.remote-support-nav-btn):hover{
     margin-top:30px;
 }
 
-.contact-card{
+.contact-card {
+  background: rgba(65,130,200,0.10);
 
-    background:white;
+  border: 1px solid rgba(65,130,200,0.18);
 
-    border-top:5px solid #20a4e6;
+  border-radius: 20px;
 
-    border-radius:12px;
+  padding: 2rem;
+}
 
-    padding:35px;
-
-    text-align:center;
-
-    box-shadow:
-        0 4px 18px rgba(0,0,0,.08);
-
-    transition:
-        transform .25s ease,
-        background-color .25s ease,
-        color .25s ease,
-        box-shadow .25s ease;
+.contact-card h2 {
+  margin-bottom: 1.75rem;
+  color: #1f3f68;
 }
 
 	
@@ -484,6 +477,27 @@ nav a:not(.remote-support-nav-btn):hover{
 
     transition:color .25s ease;
 }	
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+
+.contact-icon {
+  font-size: 1.4rem;
+  width: 32px;
+  text-align: center;
+}
+
 
 .map-section{
     padding:40px 0 80px 0;
