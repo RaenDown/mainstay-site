@@ -2213,16 +2213,6 @@ footer {
 .payments-closing {
   text-align: center;
 
-  background: linear-gradient(
-    135deg,
-    rgba(65,130,200,0.14),
-    rgba(65,130,200,0.08)
-  );
-
-  border: 1px solid rgba(65,130,200,0.18);
-
-  border-radius: 24px;
-
   padding: 3rem 2rem;
 }
 
