@@ -5,44 +5,156 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="Payments - Mainstay Computing Ltd.">
 
 <section class="page-header">
-
-    <div class="container">
-
-        <h1>
-            Online Payments
-        </h1>
-
-        <p>
-            Secure online invoice payments through Converge
-        </p>
-
-    </div>
-
+  <div class="container">
+    <h1>Payments</h1>
+    <p>
+      Secure & Convenient Payment Options
+    </p>
+  </div>
 </section>
 
-<section class="container page-content">
+<section class="container page-content payments-page">
 
-    <div class="payment-panel">
+  <section class="payment-intro">
+    <p>
+      Thank you for choosing Mainstay Computing Ltd.
+    </p>
 
-        <h2>
-            Pay Your Invoice Online
-        </h2>
+    <p>
+      We appreciate the opportunity to support your technology needs.
+      Our goal is to make payments as simple and convenient as possible
+      while maintaining the highest levels of professionalism and service.
+    </p>
+  </section>
 
-        <p>
-            Click below to securely submit a payment through our hosted payment portal.
-        </p>
+  <section class="payment-card">
 
-        <div class="converge-payment-wrap">
-          <button type="button" class="btn btn-secondary converge-pay-btn" disabled>
-            Click to Make Payment
-          </button>
-          <script
-            is:inline
-            src="https://www.convergepay.com/hosted-payments/buy_button_script/5762542f305235655378695a6f416e674b764a4259774141415a75666e685070"
-          ></script>
-        </div>
+    <div class="payment-card-content">
+
+      <h2>Pay Your Invoice Online</h2>
+
+      <p>
+        Use our secure online payment portal to pay your invoice
+        quickly and securely.
+      </p>
+
+      <div class="payment-checklist">
+        <h3>Before You Begin</h3>
+
+        <ul>
+          <li>Invoice Number</li>
+          <li>Customer Name</li>
+          <li>Payment Amount</li>
+        </ul>
+      </div>
+
+      <div class="converge-payment-wrap">
+        <button
+          type="button"
+          class="btn btn-secondary converge-pay-btn"
+          disabled
+        >
+          PAY MY INVOICE
+        </button>
+
+        <script
+          is:inline
+          src="https://www.convergepay.com/hosted-payments/buy_button_script/5762542f305235655378695a6f416e674b764a4259774141415a75666e685070"
+        ></script>
+      </div>
 
     </div>
+
+  </section>
+
+  <section class="payment-methods">
+
+    <h2>Payment Methods Accepted</h2>
+
+    <p>
+      We currently accept:
+    </p>
+
+    <div class="payment-method-grid">
+
+      <div class="method-card">✅ Visa</div>
+
+      <div class="method-card">✅ Mastercard</div>
+
+      <div class="method-card">✅ Electronic Funds Transfer (EFT)</div>
+
+      <div class="method-card">✅ Interac e-Transfer</div>
+
+      <div class="method-card">✅ Cheque</div>
+
+      <div class="method-card">✅ Cash (In Office)</div>
+
+    </div>
+
+    <p class="payment-note">
+      Available payment options may vary depending on service type and account status.
+    </p>
+
+  </section>
+
+  <section class="payment-contact">
+
+    <h2>Questions About Your Invoice?</h2>
+
+    <p>
+      If you have questions regarding billing, payment status,
+      monthly managed services, or invoice details, our team
+      would be happy to help.
+    </p>
+
+    <div class="contact-details">
+
+      <div class="contact-detail">
+        <strong>📞 Call Us</strong>
+        <p>604-885-2410</p>
+      </div>
+
+      <div class="contact-detail">
+        <strong>📧 Email Support</strong>
+        <p>support@mainstaycomputing.com</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="managed-services-note">
+
+    <h2>Managed Services Clients</h2>
+
+    <p>
+      For clients enrolled in our Managed IT Services programs,
+      recurring services may be invoiced according to your service agreement.
+    </p>
+
+    <p>
+      If you require copies of invoices, account statements,
+      or billing assistance, please contact our team.
+    </p>
+
+  </section>
+
+  <section class="payments-closing">
+
+    <h2>Why Businesses Trust Mainstay</h2>
+
+    <p>
+      For more than 25 years, Sunshine Coast businesses and homeowners
+      have trusted Mainstay Computing Ltd. to keep their technology secure,
+      reliable, and productive.
+    </p>
+
+    <p>
+      Every payment is backed by a local team committed to honesty,
+      transparency, and exceptional service.
+    </p>
+
+  </section>
 
 </section>
 
