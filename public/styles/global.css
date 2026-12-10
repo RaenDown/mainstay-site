@@ -1150,21 +1150,48 @@ nav a:not(.remote-support-nav-btn):hover{
   gap: 2.25rem;
 }
 
-.service-card {
-  background: rgba(65, 130, 200, 0.16);
-  border: 1px solid rgba(43, 108, 176, 0.20);
-  border-radius: 18px;
-  padding: 2rem;
-  margin-bottom: 1.75rem;
-  transition: all 0.25s ease;
+.service-card{
+
+    background:white;
+
+    border-top:5px solid #20a4e6;
+
+    border-radius:12px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+        0 4px 18px rgba(0,0,0,.08);
+
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
 }
 
-.service-card:hover {
-  transform: translateY(-4px);
-  background: rgba(43, 108, 176, 0.22);
-  border-color: rgba(43, 108, 176, 0.4);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+.service-card:hover{
+
+    transform:translateY(-6px);
+
+    background:#20a4e6;
+
+    color:white;
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.15);
 }
+	
+.service-card h3{
+
+    color:#0d2d52;
+
+    margin-bottom:15px;
+
+    transition:color .25s ease;
+}	
 
 .service-card h2 {
   color: #1e3a5f;
