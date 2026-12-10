@@ -502,9 +502,6 @@ nav a:not(.remote-support-nav-btn):hover{
 
 
 .policy-link-card {
-  background: rgba(65, 130, 200, 0.12);
-  border: 1px solid rgba(43, 108, 176, 0.22);
-  border-radius: 18px;
   padding: 2rem;
 }
 
