@@ -498,6 +498,26 @@ nav a:not(.remote-support-nav-btn):hover{
   text-align: center;
 }
 
+.contact-item strong {
+  display: block;
+
+  color: #1f3f68;
+
+  margin-bottom: 0.25rem;
+}
+
+.contact-item p {
+  margin: 0;
+}
+
+.contact-item a {
+  color: #2f7de1;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
 
 .map-section{
     padding:40px 0 80px 0;
