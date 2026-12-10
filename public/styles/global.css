@@ -654,9 +654,15 @@ nav a:not(.remote-support-nav-btn):hover{
     overflow:hidden;
 }
 
-.reviews-section h2{
-    text-align:center;
-    margin-bottom:40px;
+.reviews-section {
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(47,125,225,0.04),
+            rgba(47,125,225,0.08)
+        );
+
+    padding: 5rem 0;
 }
 
 .review-carousel{
@@ -726,13 +732,14 @@ nav a:not(.remote-support-nav-btn):hover{
 }
 
 
-.stars{
+.stars {
+    font-size: 2rem;
 
-    color:#ffb400;
+    color: #f5b301;
 
-    font-size:2.1rem;
+    letter-spacing: 4px;
 
-    margin-bottom:15px;
+    margin: 1rem 0;
 }
 
 .review-card p{
@@ -2302,27 +2309,32 @@ footer {
 }
 
 .review-track {
-  display: flex;
-  transition: transform 0.5s ease;
-  gap: 1.5rem;
+    display: flex;
+    gap: 2rem;
+
+    transition: transform 0.6s ease;
 }
 
 .review-card {
-  flex: 0 0 calc((100% - 3rem) / 3);
+    min-width: 340px;
+    height: 440px;
 
-  background: rgba(65,130,200,0.10);
+    border-radius: 24px;
 
-  border: 1px solid rgba(65,130,200,0.18);
+    padding: 2rem;
 
-  padding: 2rem;
+    background: #ffffff;
 
-  border-radius: 22px;
+    border: 1px solid rgba(0,0,0,0.05);
 
-  min-height: 320px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
 
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
 }
 
 .review-card .stars {
@@ -2354,31 +2366,27 @@ footer {
 }
 
 .review-google {
-  width: 120px;
-  margin: 1.5rem auto 0 auto;
+    width: 120px;
+
+    margin-top: auto;
+
+    opacity: 0.95;
 }
 
 .review-arrow {
-  position: absolute;
+    width: 52px;
+    height: 52px;
 
-  top: 50%;
+    border-radius: 50%;
 
-  width: 45px;
-  height: 45px;
+    background: white;
 
-  border-radius: 50%;
+    border: none;
 
-  border: none;
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.12);
 
-  background: white;
-
-  cursor: pointer;
-
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-
-  transform: translateY(-50%);
-
-  z-index: 10;
+    color: #2f7de1;
 }
 
 #review-prev {
