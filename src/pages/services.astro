@@ -35,13 +35,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <div class="service-grid">
 
     <!-- Managed IT Services -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Proactive Care</span>
         <h2>Managed IT Services</h2>
-
         <h3>Proactive IT. Predictable Costs. Fewer Headaches.</h3>
 
         <p>
@@ -56,8 +53,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
 
         <h4>What's Included</h4>
-
-        <ul>
+        <ul class="service-features-list">
           <li>Proactive monitoring</li>
           <li>Endpoint protection</li>
           <li>Patch management</li>
@@ -71,23 +67,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="service-highlight">
           Focus on running your business while we take care of the technology.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        Managed IT Services Image
+      <div class="service-visual" aria-label="Managed IT Services">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">Managed IT</span>
+          <span class="service-visual-sub">24/7 Monitoring & Support</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
     <!-- Computer Repair -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Home & Business</span>
         <h2>Computer Repair & Technical Support</h2>
-
         <h3>Fast, Professional Solutions When You Need Them Most</h3>
 
         <p>
@@ -97,8 +91,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
 
         <h4>We Support</h4>
-
-        <ul>
+        <ul class="service-features-list">
           <li>Windows PCs</li>
           <li>Apple Macs</li>
           <li>Laptops</li>
@@ -112,23 +105,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           Most importantly, we explain things in plain English and keep you informed
           every step of the way.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        Computer Repair Image
+      <div class="service-visual" aria-label="Computer Repair and Technical Support">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">Repair & Support</span>
+          <span class="service-visual-sub">PC, Mac & Device Diagnostics</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
     <!-- Microsoft 365 -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Cloud & Collaboration</span>
         <h2>Microsoft 365 & Business Email</h2>
-
         <h3>Modern Communication for Modern Business</h3>
 
         <p>
@@ -142,8 +133,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
 
         <h4>Our Services Include</h4>
-
-        <ul>
+        <ul class="service-features-list">
           <li>Microsoft 365 Licensing</li>
           <li>Exchange Online</li>
           <li>SharePoint</li>
@@ -160,23 +150,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="service-highlight">
           Give your team the tools they need to communicate and collaborate securely.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        Microsoft 365 Image
+      <div class="service-visual" aria-label="Microsoft 365 and Business Email">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">Microsoft 365</span>
+          <span class="service-visual-sub">Email, Identity & Cloud Security</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
     <!-- Cybersecurity -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Layered Defense</span>
         <h2>Cybersecurity & Data Protection</h2>
-
         <h3>Security Isn't Optional Anymore</h3>
 
         <p>
@@ -190,8 +178,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </p>
 
         <h4>Protection Includes</h4>
-
-        <ul>
+        <ul class="service-features-list">
           <li>Endpoint Security</li>
           <li>Email Filtering</li>
           <li>Multi-Factor Authentication</li>
@@ -204,23 +191,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="service-highlight">
           We help businesses stay protected without adding complexity.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        Cybersecurity Image
+      <div class="service-visual" aria-label="Cybersecurity and Data Protection">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">Cybersecurity</span>
+          <span class="service-visual-sub">Protection, MFA & Backups</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
     <!-- Consulting -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Roadmap & Advisory</span>
         <h2>IT Consulting & Strategic Planning</h2>
-
         <h3>Technology Decisions Backed By Experience</h3>
 
         <p>
@@ -237,23 +222,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="service-highlight">
           Help you make better technology decisions with confidence.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        IT Consulting Image
+      <div class="service-visual" aria-label="IT Consulting and Strategic Planning">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">IT Consulting</span>
+          <span class="service-visual-sub">Practical Strategy & Migrations</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
     <!-- Remote Support -->
-
-    <div class="service-detail-card">
-
+    <article class="service-detail-card">
       <div class="service-content">
-
+        <span class="service-tag">Fast Assistance</span>
         <h2>Remote Support</h2>
-
         <h3>Help Is Just A Phone Call Away</h3>
 
         <p>
@@ -268,65 +251,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="service-highlight">
           Fast. Convenient. Secure.
         </p>
-
       </div>
 
-      <div class="service-icon-placeholder">
-        Remote Support Image
+      <div class="service-visual" aria-label="Remote Support">
+        <div class="service-visual-inner">
+          <span class="service-visual-label">Remote Support</span>
+          <span class="service-visual-sub">Quick, Secure Diagnostics</span>
+        </div>
       </div>
-
-    </div>
+    </article>
 
   </div>
 
   <section class="why-mainstay-section">
-
     <h2>Why Businesses Choose Mainstay</h2>
-
     <p class="why-subtitle">
       Local Experience. Modern Solutions.
     </p>
 
     <div class="reasons-grid">
-
-      <div class="reason-card">
-        Serving the Sunshine Coast for over 25 years
-      </div>
-
-      <div class="reason-card">
-        Experienced and responsive local team
-      </div>
-
-      <div class="reason-card">
-        Trusted by businesses and homeowners alike
-      </div>
-
-      <div class="reason-card">
-        Security-focused approach
-      </div>
-
-      <div class="reason-card">
-        Microsoft 365 specialists
-      </div>
-
-      <div class="reason-card">
-        Fast turnaround times
-      </div>
-
-      <div class="reason-card">
-        Friendly, knowledgeable support
-      </div>
-
-      <div class="reason-card">
-        Technology solutions that grow with your business
-      </div>
-
+      <div class="reason-card">Serving the Sunshine Coast for over 20 years</div>
+      <div class="reason-card">Experienced and responsive local team</div>
+      <div class="reason-card">Trusted by businesses and homeowners alike</div>
+      <div class="reason-card">Security-focused approach</div>
+      <div class="reason-card">Microsoft 365 specialists</div>
+      <div class="reason-card">Fast turnaround times</div>
+      <div class="reason-card">Friendly, knowledgeable support</div>
+      <div class="reason-card">Technology solutions that grow with your business</div>
     </div>
-
   </section>
 
   <section class="services-closing">
-
     <p>
       When you need technology to simply work, Mainstay delivers the expertise,
       reliability, and peace of mind you deserve.
@@ -336,7 +291,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       Our business is technology.<br />
       Our product is peace of mind.
     </h2>
-
   </section>
 
 </section>
