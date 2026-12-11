@@ -38,71 +38,69 @@ import reviews from "../data/reviews.json";
 
 
 <section class="reviews-section">
-
   <div class="container">
-
     <div class="reviews-header">
-
-      <div class="reviews-stars">
-        ★★★★★
-      </div>
-
+      <div class="reviews-stars" aria-hidden="true">★★★★★</div>
       <h2>What Our Clients Are Saying</h2>
-
       <p>
         Trusted by Sunshine Coast homes and businesses for more than 20 years.
       </p>
-
+      <p class="reviews-count" id="reviews-count">
+        Showing reviews from {reviews.length} verified clients
+      </p>
     </div>
 
-    <div class="review-carousel">
-
-      <button class="review-arrow" id="review-prev">
+    <div class="review-carousel" role="region" aria-label="Client reviews">
+      <button
+        type="button"
+        class="review-arrow"
+        id="review-prev"
+        aria-label="Previous reviews"
+      >
         ←
       </button>
 
-      <div class="review-window">
-
+      <div class="review-window" id="review-window">
         <div id="review-track" class="review-track">
-
           {reviews.map((review) => (
+            <article class="review-card">
+              <strong class="review-author">{review.name}</strong>
+              <div class="review-divider" aria-hidden="true"></div>
 
-            <div class="review-card">
-
-              <div class="stars">
+              <div class="stars" aria-label="5 out of 5 stars">
                 ★★★★★
               </div>
+
+              {review.date && (
+                <span class="review-meta">
+                  {review.date} · Review from Google
+                </span>
+              )}
 
               <p class="review-text">
                 {review.text}
               </p>
-
-              <strong class="review-author">
-                {review.name}
-              </strong>
 
               <img
                 src="/images/google-logo.svg"
                 alt="Google Review"
                 class="review-google"
               />
-
-            </div>
-
+            </article>
           ))}
-
         </div>
-
       </div>
 
-      <button class="review-arrow" id="review-next">
+      <button
+        type="button"
+        class="review-arrow"
+        id="review-next"
+        aria-label="Next reviews"
+      >
         →
       </button>
-
     </div>
-
   </div>
-
 </section>
 
 
