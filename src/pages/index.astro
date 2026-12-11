@@ -295,63 +295,96 @@ import reviews from "../data/reviews.json";
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const track = document.getElementById("review-track");
+    const windowEl = document.getElementById("review-window");
     const prevBtn = document.getElementById("review-prev");
     const nextBtn = document.getElementById("review-next");
 
-    if (!track || !prevBtn || !nextBtn) return;
+    if (!track || !windowEl || !prevBtn || !nextBtn) return;
 
     const cards = Array.from(track.children);
     const total = cards.length;
     if (total <= 1) return;
 
-    // Shuffle card elements once per page load so landing/refresh has a new order
-    for (let i = cards.length - 1; i > 0; i--) {
+    // Shuffle once per page load/refresh
+    for (let i = total - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
 
-    // Temporarily disable CSS transitions while reordering and resetting position
     const prevTransition = track.style.transition;
     track.style.transition = "none";
-    track.style.transform = "translateX(0%)";
+    track.style.transform = "translateX(0px)";
     track.append(...cards);
-
-    // Force reflow so the browser applies index 0 cleanly before re-enabling transitions
     void track.offsetWidth;
     track.style.transition = prevTransition;
 
-    let current = 0;
     const AUTO_MS = 7000;
+    let startIndex = 0;
     let timerId = null;
 
-    function goTo(index) {
-      current = (index + total) % total;
-    
-      const cardWidth =
-        cards[0].offsetWidth + 24;
-    
-      track.style.transform =
-        `translateX(-${current * cardWidth}px)`;
+    function getPerView() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 992) return 2;
+      return Math.min(3, total);
+    }
+
+    function getMaxStart(perView) {
+      return Math.max(0, total - perView);
+    }
+
+    function applyPosition(instant = false) {
+      const perView = getPerView();
+      const maxStart = getMaxStart(perView);
+
+      if (startIndex > maxStart) startIndex = 0;
+      if (startIndex < 0) startIndex = maxStart;
+
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const offset = startIndex * (cardWidth + gap);
+
+      if (instant) {
+        track.style.transition = "none";
+      }
+      track.style.transform = `translateX(-${offset}px)`;
+
+      if (instant) {
+        void track.offsetWidth;
+        track.style.transition = prevTransition || "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+      }
+    }
+
+    function stepGroup(direction) {
+      const perView = getPerView();
+      const maxStart = getMaxStart(perView);
+      if (maxStart === 0) return;
+
+      if (direction > 0) {
+        startIndex = startIndex >= maxStart ? 0 : Math.min(maxStart, startIndex + perView);
+      } else {
+        startIndex = startIndex <= 0 ? maxStart : Math.max(0, startIndex - perView);
+      }
+
+      applyPosition(false);
     }
 
     function resetTimer() {
       if (timerId) clearInterval(timerId);
       timerId = setInterval(() => {
-        goTo(current + 1);
+        stepGroup(1);
       }, AUTO_MS);
     }
 
     nextBtn.addEventListener("click", () => {
-      goTo(current + 1);
+      stepGroup(1);
       resetTimer();
     });
 
     prevBtn.addEventListener("click", () => {
-      goTo(current - 1);
+      stepGroup(-1);
       resetTimer();
     });
 
-    // Pause auto-advance while hovering or focusing inside the carousel
     const carousel = track.closest(".review-carousel");
     if (carousel) {
       carousel.addEventListener("mouseenter", () => {
@@ -364,6 +397,11 @@ import reviews from "../data/reviews.json";
       carousel.addEventListener("focusout", resetTimer);
     }
 
+    window.addEventListener("resize", () => {
+      applyPosition(true);
+    });
+
+    applyPosition(true);
     resetTimer();
   });
 </script>
