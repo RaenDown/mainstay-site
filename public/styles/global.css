@@ -1359,36 +1359,45 @@ footer {
    ========================== */
 
 .reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.75rem;
   list-style: none;
   padding: 0;
   margin: 0;
-
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
 }
 
-.reasons-grid li {
-  background: rgba(65, 130, 200, 0.12);
-
-  border: 1px solid rgba(65, 130, 200, 0.18);
-
-  border-radius: 14px;
-
-  padding: 1rem 1.25rem;
-
-  transition: all 0.25s ease;
+.reason-card {
+  position: relative;
+  padding: 0.45rem 0.7rem 0.45rem 1.85rem;
+  background: rgba(65, 130, 200, 0.08);
+  border: 1px solid rgba(43, 108, 176, 0.14);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #1e3a5f;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.reasons-grid li:hover {
-  background: rgba(65, 130, 200, 0.18);
+.reason-card::before {
+  content: "✓";
+  position: absolute;
+  left: 0.65rem;
+  top: 0.42rem;
+  color: #20a4e6;
+  font-weight: 700;
+}
+
+.reason-card:hover {
   transform: translateY(-2px);
+  background: rgba(65, 130, 200, 0.14);
+  border-color: rgba(32, 164, 230, 0.35);
 }
 
-.reasons-grid li::before {
-  content: "✓ ";
-  color: #2f7de1;
-  font-weight: bold;
+@media (max-width: 600px) {
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================
