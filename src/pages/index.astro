@@ -382,7 +382,8 @@ import reviews from "../data/reviews.json";
       const article = document.createElement("article");
       article.className = "review-card";
 
-
+      const header = document.createElement("div");
+      header.className = "review-header";
 
       const author = document.createElement("strong");
       author.className = "review-author";
@@ -397,13 +398,13 @@ import reviews from "../data/reviews.json";
       stars.setAttribute("aria-label", "5 out of 5 stars");
       stars.textContent = "★★★★★";
 
-      article.append(author, divider, stars);
+      header.append(author, divider, stars);
 
       if (review.date) {
         const meta = document.createElement("span");
         meta.className = "review-meta";
         meta.textContent = `${review.date} · Review from Google`;
-        article.appendChild(meta);
+        header.append(meta);
       }
 
       const text = document.createElement("p");
@@ -416,7 +417,7 @@ import reviews from "../data/reviews.json";
       badge.alt = "Google Review";
       badge.className = "review-google";
 
-      article.append(text, badge);
+      article.append(header, text, badge);
       return article;
     }
 
