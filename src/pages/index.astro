@@ -367,9 +367,25 @@ import reviews from "../data/reviews.json";
       return nextIdx;
     }
 
+    function getReviewFontSize(text = "") {
+      const len = text.trim().length;
+      if (len <= 140) return "1.05rem";
+      if (len <= 240) return "0.96rem";
+      if (len <= 360) return "0.89rem";
+      if (len <= 500) return "0.83rem";
+      return "0.78rem";
+    }  
+
+
+
     function createCardElement(review) {
       const article = document.createElement("article");
       article.className = "review-card";
+
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.text || "";
+      text.style.setProperty("--review-font-size", getReviewFontSize(review.text));
 
       const author = document.createElement("strong");
       author.className = "review-author";
@@ -623,6 +639,9 @@ import reviews from "../data/reviews.json";
     rebuildPool();
     resetTimer();
   });
+  
+  
+  
 </script>
 
 
