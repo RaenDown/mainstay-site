@@ -2895,3 +2895,124 @@ footer {
     height: 38px;
   }
 }
+
+
+
+/* ==========================
+   PARTNERS SECTION
+   ========================== */
+
+.partners-section {
+    padding: 95px 0;
+    background: linear-gradient(
+        180deg,
+        rgba(13, 45, 82, 0.03) 0%,
+        rgba(65, 130, 200, 0.09) 100%
+    );
+    border-top: 1px solid rgba(13, 45, 82, 0.08);
+}
+
+.partners-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3rem;
+}
+
+.partners-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #1f5fb7;
+    background: rgba(32, 164, 230, 0.14);
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.partners-header h2 {
+    margin: 0 0 0.75rem;
+    font-size: 2.2rem;
+    color: #0d2d52;
+}
+
+.partners-header p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #3f5f86;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
+.partner-card {
+    background: #ffffff;
+    border: 1px solid rgba(13, 45, 82, 0.10);
+    border-top: 4px solid #20a4e6;
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.15rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(13, 45, 82, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.partner-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(32, 164, 230, 0.4);
+    box-shadow: 0 12px 26px rgba(13, 45, 82, 0.11);
+}
+
+.partner-logo-wrap {
+    width: 100%;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+}
+
+.partner-logo {
+    max-width: 165px;
+    max-height: 64px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.partner-card:hover .partner-logo {
+    transform: scale(1.04);
+}
+
+.partner-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #0d2d52;
+}
+
+@media (max-width: 600px) {
+    .partners-section {
+        padding: 70px 0;
+    }
+
+    .partners-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .partner-card {
+        padding: 1.5rem 1.25rem;
+    }
+}
