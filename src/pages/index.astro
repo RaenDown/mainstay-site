@@ -291,117 +291,336 @@ import reviews from "../data/reviews.json";
 
 
 
-
-<script>
+<script define:vars={{ reviews }}>
   document.addEventListener("DOMContentLoaded", () => {
     const track = document.getElementById("review-track");
     const windowEl = document.getElementById("review-window");
     const prevBtn = document.getElementById("review-prev");
     const nextBtn = document.getElementById("review-next");
 
-    if (!track || !windowEl || !prevBtn || !nextBtn) return;
+    if (!track || !windowEl || !prevBtn || !nextBtn || !Array.isArray(reviews)) return;
 
-    const cards = Array.from(track.children);
-    const total = cards.length;
-    if (total <= 1) return;
-
-    // Shuffle once per page load/refresh
-    for (let i = total - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [cards[i], cards[j]] = [cards[j], cards[i]];
-    }
-
-    const prevTransition = track.style.transition;
-    track.style.transition = "none";
-    track.style.transform = "translateX(0px)";
-    track.append(...cards);
-    void track.offsetWidth;
-    track.style.transition = prevTransition;
+    const totalReviews = reviews.length;
+    if (totalReviews === 0) return;
 
     const AUTO_MS = 7000;
-    let startIndex = 0;
+    const TRANSITION_MS = 650;
+
     let timerId = null;
+    let isAnimating = false;
+    let perView = getPerView();
+    let poolSize = 0;
+
+    // Cycle queue containing all review indices in randomized order.
+    // Every index is used once per pass before reshuffling.
+    let forwardQueue = [];
+    let recentShown = [];
+
+    // Drag / swing state
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragDeltaX = 0;
+    let dragStartTime = 0;
 
     function getPerView() {
       if (window.innerWidth <= 768) return 1;
       if (window.innerWidth <= 992) return 2;
-      return Math.min(3, total);
+      return Math.min(3, totalReviews);
     }
 
-    function getMaxStart(perView) {
-      return Math.max(0, total - perView);
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function applyPosition(instant = false) {
-      const perView = getPerView();
-      const maxStart = getMaxStart(perView);
+    function refillQueue(avoidIndices = []) {
+      const allIndices = Array.from({ length: totalReviews }, (_, i) => i);
+      let nextBatch = shuffleArray(allIndices);
 
-      if (startIndex > maxStart) startIndex = 0;
-      if (startIndex < 0) startIndex = maxStart;
+      // Avoid immediate duplicate right across cycle boundary if possible
+      if (nextBatch.length > 1 && avoidIndices.length > 0) {
+        const blocked = new Set(avoidIndices);
+        const firstSafeIdx = nextBatch.findIndex((idx) => !blocked.has(idx));
+        if (firstSafeIdx > 0) {
+          const [safeItem] = nextBatch.splice(firstSafeIdx, 1);
+          nextBatch.unshift(safeItem);
+        }
+      }
 
-      const cardWidth = cards[0].getBoundingClientRect().width;
+      forwardQueue.push(...nextBatch);
+    }
+
+    function drawNextReviewIndex() {
+      if (totalReviews === 1) return 0;
+      if (forwardQueue.length === 0) {
+        refillQueue(recentShown.slice(-perView));
+      }
+      const nextIdx = forwardQueue.shift();
+      recentShown.push(nextIdx);
+      if (recentShown.length > totalReviews) {
+        recentShown.shift();
+      }
+      return nextIdx;
+    }
+
+    function createCardElement(review) {
+      const article = document.createElement("article");
+      article.className = "review-card";
+
+      const author = document.createElement("strong");
+      author.className = "review-author";
+      author.textContent = review.name || "Verified Client";
+
+      const divider = document.createElement("div");
+      divider.className = "review-divider";
+      divider.setAttribute("aria-hidden", "true");
+
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.setAttribute("aria-label", "5 out of 5 stars");
+      stars.textContent = "★★★★★";
+
+      article.append(author, divider, stars);
+
+      if (review.date) {
+        const meta = document.createElement("span");
+        meta.className = "review-meta";
+        meta.textContent = `${review.date} · Review from Google`;
+        article.appendChild(meta);
+      }
+
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.text || "";
+
+      const badge = document.createElement("img");
+      badge.src = "/images/google-logo.svg";
+      badge.alt = "Google Review";
+      badge.className = "review-google";
+
+      article.append(text, badge);
+      return article;
+    }
+
+    function getStepSize() {
+      const firstCard = track.firstElementChild;
+      if (!firstCard) return 0;
+      const cardWidth = firstCard.getBoundingClientRect().width;
       const gap = parseFloat(getComputedStyle(track).gap) || 0;
-      const offset = startIndex * (cardWidth + gap);
-
-      if (instant) {
-        track.style.transition = "none";
-      }
-      track.style.transform = `translateX(-${offset}px)`;
-
-      if (instant) {
-        void track.offsetWidth;
-        track.style.transition = prevTransition || "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
-      }
+      return cardWidth + gap;
     }
 
-    function stepGroup(direction) {
-      const perView = getPerView();
-      const maxStart = getMaxStart(perView);
-      if (maxStart === 0) return;
+    function setTrackInstant(xPx) {
+      track.classList.add("is-instant");
+      track.style.transform = `translateX(${xPx}px)`;
+      void track.offsetWidth;
+      track.classList.remove("is-instant");
+    }
 
-      if (direction > 0) {
-        startIndex = startIndex >= maxStart ? 0 : Math.min(maxStart, startIndex + perView);
-      } else {
-        startIndex = startIndex <= 0 ? maxStart : Math.max(0, startIndex - perView);
+    function rebuildPool() {
+      perView = getPerView();
+      // Keep 1 buffer card on the left and 1+ buffer on the right for smooth rolling/dragging
+      poolSize = Math.min(totalReviews, perView + 2);
+      if (poolSize < perView) poolSize = perView;
+
+      forwardQueue = [];
+      recentShown = [];
+      track.innerHTML = "";
+
+      for (let i = 0; i < poolSize; i++) {
+        const reviewIdx = drawNextReviewIndex();
+        track.appendChild(createCardElement(reviews[reviewIdx]));
       }
 
-      applyPosition(false);
+      // Park at index 0 cleanly
+      setTrackInstant(0);
+    }
+
+    // Rolls forward by `count` cards (default: perView so a full group of 3 rolls in)
+    function rollForward(count = perView) {
+      if (totalReviews <= 1 || isAnimating) return;
+      const steps = Math.min(count, poolSize - 1);
+      if (steps <= 0) return;
+
+      isAnimating = true;
+      const stepPx = getStepSize();
+
+      // Append fresh least-viewed cards to the right before sliding left
+      for (let i = 0; i < steps; i++) {
+        const nextIdx = drawNextReviewIndex();
+        track.appendChild(createCardElement(reviews[nextIdx]));
+      }
+
+      track.style.transform = `translateX(-${steps * stepPx}px)`;
+
+      window.setTimeout(() => {
+        for (let i = 0; i < steps; i++) {
+          if (track.firstElementChild) {
+            track.removeChild(track.firstElementChild);
+          }
+        }
+        setTrackInstant(0);
+        isAnimating = false;
+      }, TRANSITION_MS);
+    }
+
+    // Rolls backward by `count` cards
+    function rollBackward(count = perView) {
+      if (totalReviews <= 1 || isAnimating) return;
+      const steps = Math.min(count, poolSize - 1);
+      if (steps <= 0) return;
+
+      isAnimating = true;
+      const stepPx = getStepSize();
+
+      // Prepend fresh least-viewed cards to the left, jump track left instantaneously,
+      // then animate smoothly back to 0px.
+      for (let i = 0; i < steps; i++) {
+        const nextIdx = drawNextReviewIndex();
+        track.insertBefore(createCardElement(reviews[nextIdx]), track.firstElementChild);
+      }
+
+      setTrackInstant(-(steps * stepPx));
+      track.style.transform = "translateX(0px)";
+
+      window.setTimeout(() => {
+        for (let i = 0; i < steps; i++) {
+          if (track.lastElementChild) {
+            track.removeChild(track.lastElementChild);
+          }
+        }
+        isAnimating = false;
+      }, TRANSITION_MS);
     }
 
     function resetTimer() {
       if (timerId) clearInterval(timerId);
-      timerId = setInterval(() => {
-        stepGroup(1);
-      }, AUTO_MS);
+      if (totalReviews > perView) {
+        timerId = setInterval(() => {
+          rollForward(perView);
+        }, AUTO_MS);
+      }
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
     }
 
     nextBtn.addEventListener("click", () => {
-      stepGroup(1);
+      rollForward(perView);
       resetTimer();
     });
 
     prevBtn.addEventListener("click", () => {
-      stepGroup(-1);
+      rollBackward(perView);
       resetTimer();
     });
 
+    // Grab & swing support on the review window
+    windowEl.addEventListener("pointerdown", (e) => {
+      if (totalReviews <= 1 || isAnimating) return;
+      // Ignore if clicking an arrow button or link
+      if (e.target.closest("button, a")) return;
+
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragDeltaX = 0;
+      dragStartTime = performance.now();
+
+      stopTimer();
+      windowEl.classList.add("is-dragging");
+      track.classList.add("is-instant");
+      windowEl.setPointerCapture(e.pointerId);
+    });
+
+    windowEl.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      dragDeltaX = e.clientX - dragStartX;
+
+      // Rubber-band slightly if dragging past a single card step
+      const stepPx = getStepSize() || 360;
+      const maxPull = stepPx * 1.35;
+      const clampedDelta = Math.max(-maxPull, Math.min(maxPull, dragDeltaX));
+      track.style.transform = `translateX(${clampedDelta}px)`;
+    });
+
+    function finishDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      windowEl.classList.remove("is-dragging");
+      track.classList.remove("is-instant");
+
+      if (windowEl.hasPointerCapture(e.pointerId)) {
+        windowEl.releasePointerCapture(e.pointerId);
+      }
+
+      const elapsedMs = Math.max(1, performance.now() - dragStartTime);
+      const velocityPxPerMs = dragDeltaX / elapsedMs; // negative = swiped left (next), positive = swiped right (prev)
+      const stepPx = getStepSize() || 360;
+
+      // Trigger roll on either a deliberate drag or a quick swing/flick
+      const passedDistance = Math.abs(dragDeltaX) > Math.min(90, stepPx * 0.25);
+      const passedSwing = Math.abs(velocityPxPerMs) > 0.35 && Math.abs(dragDeltaX) > 24;
+
+      if (passedDistance || passedSwing) {
+        // How many cards to swing based on drag distance (at least 1, up to perView)
+        const swingCards = Math.max(
+          1,
+          Math.min(perView, Math.round(Math.abs(dragDeltaX) / (stepPx * 0.65)))
+        );
+
+        // Snap back to 0 first so rollForward / rollBackward animates cleanly from start
+        setTrackInstant(0);
+        if (dragDeltaX < 0) {
+          rollForward(swingCards);
+        } else {
+          rollBackward(swingCards);
+        }
+      } else {
+        // Snap back smoothly if drag was too short
+        track.style.transform = "translateX(0px)";
+      }
+
+      dragDeltaX = 0;
+      resetTimer();
+    }
+
+    windowEl.addEventListener("pointerup", finishDrag);
+    windowEl.addEventListener("pointercancel", finishDrag);
+
+    // Pause on hover / keyboard focus
     const carousel = track.closest(".review-carousel");
     if (carousel) {
-      carousel.addEventListener("mouseenter", () => {
-        if (timerId) clearInterval(timerId);
+      carousel.addEventListener("mouseenter", stopTimer);
+      carousel.addEventListener("mouseleave", () => {
+        if (!isDragging) resetTimer();
       });
-      carousel.addEventListener("mouseleave", resetTimer);
-      carousel.addEventListener("focusin", () => {
-        if (timerId) clearInterval(timerId);
-      });
+      carousel.addEventListener("focusin", stopTimer);
       carousel.addEventListener("focusout", resetTimer);
     }
 
+    let resizeTimer = null;
     window.addEventListener("resize", () => {
-      applyPosition(true);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const newPerView = getPerView();
+        if (newPerView !== perView && !isAnimating) {
+          rebuildPool();
+        } else {
+          setTrackInstant(0);
+        }
+        resetTimer();
+      }, 150);
     });
 
-    applyPosition(true);
+    rebuildPool();
     resetTimer();
   });
 </script>

@@ -2361,3 +2361,22 @@ footer {
     display: none;
   }
 }
+
+
+.review-window {
+  overflow: hidden;
+  flex: 1;
+  padding: 10px 0 24px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.review-window.is-dragging,
+.review-window.is-dragging .review-card {
+  cursor: grabbing;
+}
+
+.review-track.is-instant {
+  transition: none !important;
+}
