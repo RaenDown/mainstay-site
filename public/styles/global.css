@@ -1383,6 +1383,24 @@ footer {
   .reasons-grid {
     grid-template-columns: 1fr;
   }
+  
+  .page-header {
+      padding-top: 155px;
+      padding-bottom: 50px;
+    }
+  
+    .page-header h1 {
+      font-size: 2.1rem;
+    }
+  
+    .hero-overlay {
+      margin: 16px;
+      padding: 24px 20px;
+    }
+  
+    .hero-overlay h1 {
+      font-size: 1.85rem;
+    }    
 }
 
 /* ==========================
@@ -2700,6 +2718,17 @@ footer {
   header {
     z-index: 1000;
   }
+  
+  .page-header {
+    padding-top: 165px;
+    padding-bottom: 65px;
+  }
+
+  .hero {
+    padding-top: 110px;
+  }
+
+  
 
   header.is-menu-open {
     background: rgba(13, 45, 82, 0.96);
