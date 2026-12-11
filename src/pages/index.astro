@@ -382,10 +382,7 @@ import reviews from "../data/reviews.json";
       const article = document.createElement("article");
       article.className = "review-card";
 
-      const text = document.createElement("p");
-      text.className = "review-text";
-      text.textContent = review.text || "";
-      text.style.setProperty("--review-font-size", getReviewFontSize(review.text));
+
 
       const author = document.createElement("strong");
       author.className = "review-author";
@@ -412,6 +409,7 @@ import reviews from "../data/reviews.json";
       const text = document.createElement("p");
       text.className = "review-text";
       text.textContent = review.text || "";
+      text.style.setProperty("--review-font-size", getReviewFontSize(review.text));
 
       const badge = document.createElement("img");
       badge.src = "/images/google-logo.svg";
