@@ -14,7 +14,7 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
 
 <body>
 
-<header>
+<header id="site-header">
     <div class="container nav">
         <a href="/" class="logo">
             <img
@@ -27,16 +27,29 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
             </span>
         </a>
 
-        <nav>
+        <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+        >
+            <span class="hamburger-box" aria-hidden="true">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav">
             <a href="/">Home</a>
 
             <div class="dropdown">
-                <a href="/about">
+                <a href="/about" class="dropdown-trigger">
                     About
                 </a>
 
                 <div class="dropdown-content">
-
                     <a href="/about/warranty-policy">
                         Trust, Privacy &amp; Service Commitment
                     </a>
@@ -46,12 +59,10 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
             <a href="/industries">Industries</a>
 
             <a href="/services">Services</a>
-			
-			<a href="/contact-us">Contact</a>
+
+            <a href="/contact-us">Contact</a>
 
             <a href="/payments">Payments</a>
-
-
 
             <a href="/remote-support" class="remote-support-nav-btn">Remote Support</a>
         </nav>
@@ -104,6 +115,50 @@ const { title = "Mainstay Computing Ltd." } = Astro.props;
     <p>&copy; {new Date().getFullYear()} Mainstay Computing Ltd. All Rights Reserved.</p>
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById("site-header");
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("primary-nav");
+    if (!header || !toggle || !nav) return;
+
+    const setMenuOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+      header.classList.toggle("is-menu-open", open);
+    };
+
+    toggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isOpen);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!header.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1024) {
+        setMenuOpen(false);
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
