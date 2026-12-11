@@ -885,7 +885,6 @@ nav a:not(.remote-support-nav-btn):hover{
 	
 }
 
-
 .remote-support-nav-btn:hover{
 
     background:#0b7dc2;
@@ -895,6 +894,42 @@ nav a:not(.remote-support-nav-btn):hover{
     box-shadow:
         0 10px 20px rgba(0,0,0,.20);
 }
+
+
+
+
+.payments-nav-btn {
+    background: #1f8a4c;
+
+    color: #ffffff;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    margin-left: 25px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .15);
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+
+    font-weight: 700;
+}
+
+.payments-nav-btn:hover {
+    background: #166b3a;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(22, 107, 58, 0.28);
+}
+
+
 
 .map-link{
     display:block;
