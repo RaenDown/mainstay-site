@@ -87,5 +87,53 @@
     "text": "As always, excellent service.   Thank you very much for fixing my computer issue."
   }   
   
+  {
+    "name": "Peter Hill",
+    "rating": 5,
+    "text": "Mainstay Computing has been my go-to for IT diagnostic and repairs since we moved to the Sunshine Coast in 2018. Most recently, I had the pleasure of dealing with Colleen, who was personable and exceptionally skilled at diagnosing my computer issues. She found a couple of practical solutions to what initially seemed like difficult or complex problems to me. I highly recommend Mainstay Computing!"
+  },   
+    
+  {
+    "name": "Rose Hume",
+    "rating": 5,
+    "text": "Mainstay computing is the place to go for all your computer issues. I walked in and was helped right away. Mat found the problem with his expertise and I was back up and running in no time. Thanks so much for being especially able to just drop in. Rose"
+  }, 
+
+  {
+    "name": "Sukoshi Fahey",
+    "rating": 5,
+    "text": "They got me in right away and fixed my SMPT problem plus a few others. Colleen was very knowledgeable and I was very impressed."
+  }, 
+
+  {
+    "name": "Jane",
+    "rating": 5,
+    "text": "Julian at Mainstay saved the day for me today! (Again).  While I thought my laptop had permanently expired, remotely he had it up and running again in the space of 2 - 3 minutes. I was able to continue with a webinar I had planned and looks like there is life in the computer yet.  We really appreciate the professionalism, and prompt access for assistance consistently offered by Mainstay over the years.  Thank-you!!"
+  }, 
+
+  {
+    "name": "Sharon Vipond",
+    "rating": 5,
+    "text": "Best service! Helped me out with a major paper jam! Thankyou"
+  }, 
+
+  {
+    "name": "Deb Cribbes",
+    "rating": 5,
+    "text": "I popped into their office because I had lost all of my contacts on my iPhone and a gentleman was able to recover them in less than a minute.  I am so thankful for his expertise and quick fix! Awesome service!"
+  }, 
+
+  {
+    "name": "Joan Barrington",
+    "rating": 5,
+    "text": "I can't imagine what it would be like, if we didn't have Mainstay Computing!  I'm just so glad that I found them.  I definitely rest better, when I know they are always there, when issues arise."
+  }, 
+
+  {
+    "name": "Lisa Costa",
+    "rating": 5,
+    "text": "Working with Mainstay over the years has been awesome. They are extremely knowledgeable and are very quick to respond. They look after our business network and computers as well as my personal computers. I would highly recommend them to anyone looking for computer assistance of any type."
+  } 
+
   
 ]
